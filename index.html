@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Computer & Typing Academy</title>
+<meta name="description" content="Golden Computer & Typing Academy — typing, computer, IT, technical, safety, design and creative courses, plus diplomas at our City Campus, Tanchi Bazar, Bannu.">
+
+<!--
+  EDIT ME before publishing:
+  - Durations marked as estimates for newly-added trades/diplomas (Electrician, AutoCAD Civil, Hotel Management,
+    Tailoring, Quantity Surveying, etc.) are placeholders — confirm and correct with Zohaib.
+  - Confirm whether "Electrical Supervisor" should ALSO appear under Technical & Vocational (currently only under Diplomas).
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink: #0a0d0f;
+    --carbon: #141a1d;
+    --carbon-2: #1b2226;
+    --amber: #ffb400;
+    --teal: #4cc2b5;
+    --paper: #ede9e0;
+    --pewter: #8b939a;
+    --border: rgba(237,233,224,0.09);
+    --wa-green: #25d366;
+    --font-display: 'IBM Plex Mono', 'Courier New', monospace;
+    --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    --container: 1180px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img,svg{ display:block; max-width:100%; }
+  a{ color: inherit; }
+  ul{ list-style:none; margin:0; padding:0; }
+  h1,h2,h3{ font-family: var(--font-display); margin:0; line-height:1.15; }
+  p{ margin:0; }
+  button{ font-family: inherit; }
+
+  .container{ max-width: var(--container); margin-inline:auto; padding-inline: 24px; }
+  section{ padding-block: 92px; }
+  @media (max-width: 720px){ section{ padding-block: 60px; } }
+
+  .eyebrow{
+    font-family: var(--font-display);
+    color: var(--amber);
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: .78rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .section-title{
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    color: var(--paper);
+    max-width: 700px;
+  }
+  .section-sub{
+    margin-top: 14px;
+    color: var(--pewter);
+    max-width: 600px;
+    font-size: 1.02rem;
+  }
+  .section-head{ margin-bottom: 48px; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+
+  /* ---------- keycap ---------- */
+  .keycap{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+    padding: .9em 1.7em; border-radius: 10px;
+    font-family: var(--font-display); font-weight: 600; font-size: .92rem; letter-spacing: .01em;
+    cursor: pointer; border: 1px solid var(--border); background: var(--carbon-2); color: var(--paper);
+    box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 4px 0 rgba(0,0,0,.45), 0 8px 18px rgba(0,0,0,.35);
+    transition: transform .12s ease, box-shadow .12s ease; text-decoration:none; white-space:nowrap;
+  }
+  .keycap:hover{ transform: translateY(-2px); }
+  .keycap:active{ transform: translateY(3px); box-shadow: 0 1px 0 rgba(255,255,255,.04) inset; }
+  .keycap--primary{ background: var(--amber); color: var(--ink); border-color: transparent; }
+  .keycap--wa{ background: var(--wa-green); color: #07210f; border-color: transparent; }
+  .keycap--ghost{ background: transparent; }
+  .keycap--sm{ padding: .6em 1.2em; font-size: .82rem; }
+  .keycap--block{ width:100%; }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    background: var(--carbon-2); border-bottom: 1px solid var(--border);
+    font-family: var(--font-display); font-size: .78rem; color: var(--pewter);
+  }
+  .topbar .container{ display:flex; gap:24px; padding-block:9px; flex-wrap:wrap; }
+  .topbar a{ text-decoration:none; color: var(--pewter); }
+  .topbar a:hover{ color: var(--paper); }
+
+  /* ---------- nav ---------- */
+  .nav{ position: sticky; top:0; z-index: 50; background: rgba(10,13,15,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding-block: 16px; }
+  .logo{ font-family: var(--font-display); font-weight:700; font-size: 1.02rem; letter-spacing: .01em; text-decoration:none; color: var(--paper); display:flex; align-items:center; }
+  .logo span{ color: var(--amber); }
+  .logo-block{ display:flex; flex-direction:row; align-items:center; gap:12px; text-decoration:none; line-height:1.25; }
+  .logo-icon{ width:42px; height:42px; flex-shrink:0; }
+  .logo-text{ display:flex; flex-direction:column; }
+  .logo-name{ font-family: var(--font-display); font-weight:700; font-size: 1.02rem; letter-spacing: .01em; color: var(--paper); }
+  .logo-name span{ color: var(--amber); }
+  .logo-addr{ font-family: var(--font-display); font-weight:400; font-size: .64rem; letter-spacing: .02em; color: var(--pewter); }
+  .nav-links{ display:flex; align-items:center; gap: 30px; font-family: var(--font-display); font-size: .86rem; }
+  .nav-links a{ text-decoration:none; color: var(--pewter); transition: color .15s ease; }
+  .nav-links a:hover{ color: var(--paper); }
+  .nav-actions{ display:flex; align-items:center; gap:14px; }
+  .nav-toggle{ display:none; background:none; border:none; color: var(--paper); cursor:pointer; flex-direction:column; gap:5px; padding:6px; }
+  .nav-toggle span{ width:22px; height:2px; background: var(--paper); display:block; }
+
+  @media (max-width: 880px){
+    .nav-links{ position:absolute; top: 100%; left:0; right:0; background: var(--carbon); border-bottom: 1px solid var(--border);
+      flex-direction: column; align-items:flex-start; padding: 24px; gap: 20px; max-height:0; overflow:hidden; transition: max-height .25s ease; }
+    .nav-links.open{ max-height: 320px; }
+    .nav-toggle{ display:flex; }
+    .nav-actions .keycap{ display:none; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{ padding-top: 76px; position: relative; overflow:hidden; }
+  .hero::before{ content:''; position:absolute; inset: -20% -10% auto -10%; height: 60%;
+    background: radial-gradient(closest-side, rgba(255,180,0,.10), transparent 70%); pointer-events:none; }
+  .hero-grid{ display:grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items:center; position:relative; z-index:1; }
+  @media (max-width: 920px){ .hero-grid{ grid-template-columns: 1fr; } }
+  .hero h1{ font-size: clamp(2.1rem, 4.8vw, 3.3rem); font-weight: 700; color: var(--paper); }
+  .hero h1 .accent{ color: var(--amber); }
+  .hero p.lead{ margin-top: 18px; color: var(--pewter); font-size: 1.05rem; max-width: 500px; }
+  .hero-ctas{ display:flex; gap:14px; margin-top: 30px; flex-wrap:wrap; align-items:center; }
+  .hero-wa-note{ margin-top:14px; font-family: var(--font-display); font-size:.82rem; color: var(--pewter); }
+  .hero-wa-note a{ color: var(--teal); text-decoration:none; border-bottom:1px solid rgba(76,194,181,.4); }
+  .chip-row{ display:flex; gap: 10px; margin-top: 32px; flex-wrap:wrap; }
+  .chip{ font-family: var(--font-display); font-size: .76rem; color: var(--teal); border: 1px solid rgba(76,194,181,.3);
+    background: rgba(76,194,181,.08); padding: 7px 12px; border-radius: 999px; }
+
+  .terminal{ background: var(--carbon); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 30px 70px rgba(0,0,0,.55); position: relative; isolation: isolate; }
+  .terminal::after{ content:''; position:absolute; inset:0; border-radius:14px;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,.025) 0px, rgba(255,255,255,.025) 1px, transparent 1px, transparent 3px);
+    mix-blend-mode: overlay; pointer-events:none; }
+  .terminal-bar{ display:flex; gap:8px; align-items:center; padding: 14px 18px; background: var(--carbon-2); border-bottom: 1px solid var(--border); border-radius: 14px 14px 0 0; }
+  .terminal-dot{ width:10px; height:10px; border-radius:50%; background: #3a4146; }
+  .terminal-bar span.label{ margin-left:auto; font-family: var(--font-display); font-size:.74rem; color: var(--pewter); }
+  .terminal-body{ padding: 30px clamp(20px, 4vw, 38px) 36px; font-family: var(--font-display); font-size: .96rem; }
+  .terminal-line{ margin-bottom: 10px; color: var(--pewter); }
+  .terminal-line .prompt{ color: var(--teal); margin-right: .6em; }
+  .terminal-line.result{ color: var(--paper); padding-left: 1.6em; margin-bottom: 20px; }
+  #typed-text{ color: var(--paper); }
+  .cursor{ display:inline-block; width:.55ch; margin-left:2px; background: var(--amber); animation: blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ .cursor{ animation:none; } }
+
+  /* ---------- DIT promo banner ---------- */
+  .dit-promo{ background: linear-gradient(135deg, var(--carbon-2), var(--carbon)); border-top: 1px solid rgba(255,180,0,.25); border-bottom: 1px solid rgba(255,180,0,.25); }
+  .dit-promo-inner{ padding-block: 30px; display:flex; align-items:center; justify-content:space-between; gap: 28px; flex-wrap:wrap; }
+  .dit-promo-badge{ display:inline-block; font-family: var(--font-display); font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color: var(--ink); background: var(--amber); padding:5px 12px; border-radius:999px; margin-bottom:10px; }
+  .dit-promo-title{ font-size: clamp(1.2rem, 2.6vw, 1.7rem); color: var(--paper); font-weight:700; }
+  .dit-promo-sub{ margin-top:6px; font-family: var(--font-display); font-size:.85rem; color: var(--pewter); }
+  .dit-promo-price{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+  .dit-promo-discount{ font-family: var(--font-display); font-size:.78rem; font-weight:700; color: var(--ink); background: var(--teal); padding: 4px 10px; border-radius: 999px; }
+  .dit-promo-old{ font-family: var(--font-display); font-size:.95rem; color: var(--pewter); text-decoration: line-through; margin-top:6px; }
+  .dit-promo-new{ font-family: var(--font-display); font-size: 1.7rem; font-weight:700; color: var(--amber); }
+  .dit-promo-new small{ font-size: .85rem; font-weight:500; color: var(--pewter); }
+  .dit-promo-cta{ margin-top: 8px; }
+  @media (max-width: 720px){ .dit-promo-inner{ flex-direction:column; align-items:flex-start; } }
+
+  /* ---------- stats row ---------- */
+  .stats-row{ background: var(--ink); border-bottom: 1px solid var(--border); padding-block: 40px; }
+  .stats-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align:center; }
+  @media (max-width: 720px){ .stats-grid{ grid-template-columns: repeat(2, 1fr); } }
+  .stat-num{ font-family: var(--font-display); font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight:700; color: var(--amber); }
+  .stat-label{ margin-top: 6px; font-size: .85rem; color: var(--pewter); }
+
+  /* ---------- trust strip ---------- */
+  .trust-strip{ padding-block: 36px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); background: var(--carbon); }
+  .trust-strip .container{ display:flex; gap: 14px; flex-wrap:wrap; justify-content:center; }
+  .trust-badge{ font-family: var(--font-display); font-size:.84rem; color: var(--paper); display:flex; align-items:center; gap:8px; padding:8px 16px; border:1px solid var(--border); border-radius: 999px; background: var(--carbon-2); }
+
+  /* ---------- bold city-campus banner ---------- */
+  .city-banner{ background: var(--amber); color: var(--ink); }
+  .city-banner .container{ padding-block: 18px; display:flex; gap: 16px; align-items:center; justify-content:center; flex-wrap:wrap; text-align:center; }
+  .city-banner p{ font-family: var(--font-display); font-weight:700; font-size: .92rem; max-width: 760px; }
+  .city-banner a{ font-family: var(--font-display); font-weight:700; font-size:.86rem; text-decoration:underline; white-space:nowrap; }
+
+  /* ---------- filter tabs ---------- */
+  .filter-tabs{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 36px; }
+  .filter-tab{
+    font-family: var(--font-display); font-size:.8rem; padding: 9px 16px; border-radius: 999px;
+    border:1px solid var(--border); background: var(--carbon-2); color: var(--pewter); cursor:pointer; transition: all .15s ease;
+  }
+  .filter-tab:hover{ color: var(--paper); }
+  .filter-tab.active{ background: var(--teal); color: var(--ink); border-color: transparent; }
+
+  /* ---------- key-card ---------- */
+  .grid-cards{ display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .key-card{ background: var(--carbon); border: 1px solid var(--border); border-radius: 14px; padding: 26px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 10px 24px rgba(0,0,0,.3); transition: transform .15s ease, box-shadow .15s ease; position:relative; }
+  .key-card:hover{ transform: translateY(-4px); box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 16px 32px rgba(0,0,0,.4); }
+  .key-card--highlight{ border: 1px solid rgba(255,180,0,.45); box-shadow: 0 0 0 1px rgba(255,180,0,.08) inset, 0 14px 30px rgba(0,0,0,.35); }
+  .key-tag{ display:inline-block; font-family: var(--font-display); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal); border: 1px solid rgba(76,194,181,.35); padding: 4px 9px; border-radius: 999px; margin-bottom: 14px; margin-right:8px; }
+  .highlight-tag{ display:inline-block; font-family: var(--font-display); font-size: .66rem; font-weight:700; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ink); background: var(--amber); padding: 4px 9px; border-radius: 6px; margin-bottom: 14px; margin-right:8px; }
+  .demand-tag{ display:inline-block; font-family: var(--font-display); font-size: .66rem; font-weight:700; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ink); background: var(--teal); padding: 4px 9px; border-radius: 6px; margin-bottom: 14px; margin-right:8px; }
+  .key-card h3{ font-size: 1.1rem; color: var(--paper); margin-bottom: 10px; }
+  .key-card--highlight h3{ font-weight: 700; }
+  .key-card p{ color: var(--pewter); font-size: .93rem; margin-bottom: 16px; }
+  .key-card .meta{ font-family: var(--font-display); font-size: .8rem; color: var(--pewter); margin-bottom: 14px; display:block; }
+  .key-card a.fee-link{ font-family: var(--font-display); font-size: .85rem; color: var(--paper); text-decoration:none; border-bottom: 1px solid var(--amber); padding-bottom: 2px; }
+  .key-card a.fee-link:hover{ color: var(--amber); }
+
+  /* ---------- about ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items:start; }
+  @media (max-width: 880px){ .about-grid{ grid-template-columns: 1fr; gap: 36px; } }
+  .about-grid p{ color: var(--pewter); margin-bottom: 16px; }
+  .checklist li{ display:flex; gap: 12px; margin-bottom: 14px; font-size: .96rem; }
+  .checklist li::before{ content:'>'; color: var(--teal); font-family: var(--font-display); font-weight:700; }
+  .affiliation-box{ margin-top: 28px; padding: 20px; border: 1px solid rgba(255,180,0,.3); border-radius: 12px; background: rgba(255,180,0,.06); }
+  .affiliation-box p{ color: var(--paper); font-size: .92rem; margin:0; }
+
+  /* ---------- apply / admission ---------- */
+  .apply-grid{ display:grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items:start; }
+  @media (max-width: 880px){ .apply-grid{ grid-template-columns: 1fr; } }
+  .form-terminal .terminal-body{ padding: 30px clamp(18px,4vw,34px); }
+  .field{ margin-bottom: 18px; }
+  .field label{ display:block; font-family: var(--font-display); font-size:.85rem; color: var(--teal); margin-bottom: 8px; }
+  .field label .p{ color: var(--pewter); }
+  .field input, .field select, .field textarea{ width:100%; background: var(--ink); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 14px; color: var(--paper); font-family: var(--font-body); font-size: .96rem; }
+  .field textarea{ min-height: 80px; resize: vertical; }
+  .field input::placeholder, .field textarea::placeholder{ color: #50575c; }
+  .apply-fallback{ margin-top: 18px; font-size:.86rem; color: var(--pewter); text-align:center; }
+  .apply-fallback a{ color: var(--teal); text-decoration:none; border-bottom:1px solid rgba(76,194,181,.4); }
+
+  .apply-info p{ color: var(--pewter); margin-bottom:16px; }
+  .apply-points li{ display:flex; gap:10px; margin-bottom:12px; font-size:.92rem; color: var(--paper); }
+  .apply-points li::before{ content:'✓'; color: var(--teal); font-weight:700; }
+
+  /* ---------- contact (whatsapp + email only) ---------- */
+  .contact-block{ text-align:center; }
+  .contact-block .section-head{ margin-bottom: 36px; }
+  .contact-buttons{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  /* ---------- footer ---------- */
+  footer.footer{ border-top: 1px solid var(--border); padding-block: 44px; }
+  .footer-inner{ display:flex; justify-content:space-between; align-items:flex-start; gap: 28px; flex-wrap:wrap; }
+  .footer-inner .logo{ margin-bottom: 8px; }
+  .footer-tag{ color: var(--pewter); font-size: .88rem; margin-bottom: 4px; }
+  .footer-addr{ color: var(--pewter); font-size: .85rem; max-width:280px; }
+  .footer-links{ display:flex; gap: 22px; font-family: var(--font-display); font-size: .85rem; flex-wrap:wrap; }
+  .footer-links a{ color: var(--pewter); text-decoration:none; }
+  .footer-links a:hover{ color: var(--paper); }
+  .footer-affil{ margin-top: 28px; padding-top:24px; border-top:1px solid var(--border); color: var(--pewter); font-size:.82rem; text-align:center; }
+  .footer-bottom{ margin-top: 20px; text-align:center; color: #50575c; font-size: .8rem; font-family: var(--font-display); }
+
+  /* ---------- floating whatsapp button ---------- */
+  .fab-wa{
+    position: fixed; bottom: 22px; right: 22px; z-index: 60;
+    width: 56px; height:56px; border-radius:50%;
+    background: var(--wa-green); display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 10px 24px rgba(0,0,0,.4); text-decoration:none;
+  }
+  .fab-wa svg{ width:28px; height:28px; }
+  .fab-ring{ position:absolute; inset:-6px; border-radius:50%; border: 2px solid var(--wa-green); opacity:.5; animation: ring 2s ease-out infinite; }
+  @keyframes ring{ 0%{ transform:scale(1); opacity:.5; } 100%{ transform:scale(1.35); opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ .fab-ring{ animation:none; display:none; } }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .key-card, .keycap{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <a href="https://wa.me/923306303049" target="_blank" rel="noopener">💬 WhatsApp: 0330-6303049</a>
+    <a href="mailto:zohaibkhanppk@gmail.com">✉ zohaibkhanppk@gmail.com</a>
+    <span>📍 Torka Bazar Surrani Bannu Near Allama Iqbal School</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo-block">
+      <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" rx="18" fill="#141a1d"/>
+        <rect x="4" y="4" width="92" height="92" rx="15" fill="none" stroke="#ffb400" stroke-width="2"/>
+        <rect x="14" y="28" width="72" height="44" rx="6" fill="#0a0d0f" stroke="#ffb400" stroke-width="1.5"/>
+        <rect x="18" y="32" width="64" height="36" rx="4" fill="#1b2226"/>
+        <!-- row 1 -->
+        <rect x="21" y="35" width="12" height="9" rx="2" fill="#1b2226" stroke="#ffb400" stroke-width="0.8"/>
+        <rect x="36" y="35" width="12" height="9" rx="2" fill="#ffb400"/>
+        <rect x="51" y="35" width="12" height="9" rx="2" fill="#1b2226" stroke="#ffb400" stroke-width="0.8"/>
+        <rect x="66" y="35" width="12" height="9" rx="2" fill="#4cc2b5"/>
+        <text x="27" y="43" text-anchor="middle" font-family="monospace" font-size="6" font-weight="700" fill="#4cc2b5">G</text>
+        <text x="42" y="43" text-anchor="middle" font-family="monospace" font-size="6" font-weight="700" fill="#0a0d0f">C</text>
+        <text x="57" y="43" text-anchor="middle" font-family="monospace" font-size="6" font-weight="700" fill="#ffb400">T</text>
+        <text x="72" y="43" text-anchor="middle" font-family="monospace" font-size="6" font-weight="700" fill="#0a0d0f">A</text>
+        <!-- row 2 -->
+        <rect x="21" y="47" width="12" height="9" rx="2" fill="#1b2226" stroke="#ffb400" stroke-width="0.8"/>
+        <rect x="36" y="47" width="12" height="9" rx="2" fill="#1b2226" stroke="#ffb400" stroke-width="0.8"/>
+        <rect x="51" y="47" width="12" height="9" rx="2" fill="#1b2226" stroke="#ffb400" stroke-width="0.8"/>
+        <rect x="66" y="47" width="12" height="9" rx="2" fill="#1b2226" stroke="#4cc2b5" stroke-width="0.8"/>
+        <text x="72" y="55" text-anchor="middle" font-family="monospace" font-size="7" fill="#4cc2b5">↵</text>
+        <!-- spacebar -->
+        <rect x="26" y="59" width="48" height="8" rx="2" fill="#1b2226" stroke="#ffb400" stroke-width="1"/>
+        <!-- cursor dot -->
+        <circle cx="42" cy="39" r="2.5" fill="#ffb400"/>
+        <!-- GCTA text -->
+        <text x="50" y="86" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#ffb400" letter-spacing="2">GCTA</text>
+      </svg>
+      <span class="logo-text">
+        <span class="logo-name">GOLDEN<span>_</span> COMPUTER &amp; TYPING ACADEMY</span>
+        <span class="logo-addr">(Torka Bazar Surrani Bannu Near Allama Iqbal School)</span>
+      </span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#courses">// courses</a>
+      <a href="#about">// about</a>
+      <a href="#apply">// apply</a>
+      <a href="#contact">// contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#apply" class="keycap keycap--primary keycap--sm">Apply Now</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">// golden computer & typing academy · torka bazar surrani bannu</p>
+        <h1>Master the keyboard.<br><span class="accent">Master your career.</span></h1>
+        <p class="lead">Typing, computer, technical, safety, design and creative courses — taught hands-on, plus diplomas and certifications available at our City Campus in Tanchi Bazar, Bannu.</p>
+        <div class="hero-ctas">
+          <a href="#apply" class="keycap keycap--primary">Apply Now ↵</a>
+          <a href="#courses" class="keycap keycap--ghost">View Courses</a>
+        </div>
+        <p class="hero-wa-note">Prefer WhatsApp? <a href="https://wa.me/923306303049" target="_blank" rel="noopener">Message us directly →</a></p>
+        <div class="chip-row">
+          <span class="chip">Hands-on practice</span>
+          <span class="chip">Diplomas at City Campus</span>
+          <span class="chip">WhatsApp admissions</span>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+          <span class="label">academy.sh</span>
+        </div>
+        <div class="terminal-body">
+          <p class="terminal-line"><span class="prompt">$</span>whoami</p>
+          <p class="terminal-line result">Golden Computer & Typing Academy</p>
+          <p class="terminal-line"><span class="prompt">$</span>mission --print</p>
+          <p class="terminal-line result"><span id="typed-text"></span><span class="cursor"></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DIT PROMO BANNER ===================== -->
+  <div class="dit-promo">
+    <div class="container dit-promo-inner">
+      <div class="dit-promo-text">
+        <span class="dit-promo-badge">🔥 Most Popular Program</span>
+        <h2 class="dit-promo-title">Diploma in Information Technology (DIT)</h2>
+        <p class="dit-promo-sub">1-Year Program</p>
+      </div>
+      <div class="dit-promo-price">
+        <span class="dit-promo-discount">30% OFF — Limited Time</span>
+        <span class="dit-promo-old">Rs. 18,500</span>
+        <span class="dit-promo-new">Rs. 13,000 <small>total</small></span>
+        <a href="#" class="keycap keycap--primary keycap--sm dit-promo-cta" data-course="Diploma in Information Technology (DIT) — 30% OFF Offer">Claim Offer on WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TRUST STRIP ===================== -->
+  <!-- ===================== STATS ===================== -->
+  <div class="stats-row">
+    <div class="container stats-grid">
+      <div>
+        <div class="stat-num">2500+</div>
+        <div class="stat-label">Students Trained</div>
+      </div>
+      <div>
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Courses Offered</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Trusted</div>
+      </div>
+      <div>
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Specializations</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-strip">
+    <div class="container">
+      <span class="trust-badge">📍 Torka Bazar Surrani Bannu Near Allama Iqbal School</span>
+      <span class="trust-badge">🏙 Some courses are only available at City Campus</span>
+      <span class="trust-badge">💬 WhatsApp Admissions</span>
+      <span class="trust-badge">🎓 30+ Courses & Trades</span>
+      <span class="trust-badge">🧑‍🏫 Small Batches</span>
+    </div>
+  </div>
+
+  <!-- ===================== BOLD CITY CAMPUS BANNER ===================== -->
+  <div class="city-banner">
+    <div class="container">
+      <p>📍 Heads up: some courses & diplomas are only taught at our City Campus in Tanchi Bazar, Bannu — not at Surrani.</p>
+      <a href="https://wa.me/923306303049?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20know%20which%20campus%20a%20course%20is%20at." target="_blank" rel="noopener">Ask on WhatsApp →</a>
+    </div>
+  </div>
+
+  <!-- ===================== COURSES ===================== -->
+  <section id="courses">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">// courses</p>
+        <h2 class="section-title">Course catalogue</h2>
+        <p class="section-sub">All courses are paid. Fee details are shared directly over WhatsApp — tap "Fee details" on any course.</p>
+      </div>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="typing">Typing</button>
+        <button class="filter-tab" data-filter="itoffice">IT & Office</button>
+        <button class="filter-tab" data-filter="design">Graphic Design</button>
+        <button class="filter-tab" data-filter="civil">Civil & GIS</button>
+        <button class="filter-tab" data-filter="technical">Technical & Vocational</button>
+        <button class="filter-tab" data-filter="management">Management</button>
+        <button class="filter-tab" data-filter="creative">Creative Skills</button>
+        <button class="filter-tab" data-filter="other">Other Trade</button>
+        <button class="filter-tab" data-filter="diploma">Diplomas</button>
+      </div>
+
+      <div class="grid-cards" id="courseGrid">
+
+        <!-- Typing -->
+        <div class="key-card" data-category="typing">
+          <span class="key-tag">Typing</span>
+          <h3>English & Urdu Typing</h3>
+          <span class="meta">Duration: 2–3 months</span>
+          <p>Touch-typing technique from scratch, with speed and accuracy drills to prepare for typing-test certification.</p>
+          <a href="#" class="fee-link" data-course="English & Urdu Typing">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <!-- IT & Office -->
+        <div class="key-card" data-category="itoffice">
+          <span class="key-tag">IT & Office</span>
+          <h3>Office Automation</h3>
+          <span class="meta">Duration: 2 months</span>
+          <p>MS Word, Excel, PowerPoint, internet and email — the everyday skills every office job expects you to already know.</p>
+          <a href="#" class="fee-link" data-course="Office Automation">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="itoffice">
+          <span class="key-tag">IT & Office</span>
+          <h3>Advanced Excel</h3>
+          <span class="meta">Duration: 1 month</span>
+          <p>Formulas, functions and pivot tables for accounts, admin and data-entry roles.</p>
+          <a href="#" class="fee-link" data-course="Advanced Excel">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="itoffice">
+          <span class="key-tag">IT & Office</span>
+          <h3>Web Development Basics</h3>
+          <span class="meta">Duration: 3 months</span>
+          <p>HTML and CSS fundamentals — build and publish a simple website from scratch.</p>
+          <a href="#" class="fee-link" data-course="Web Development Basics">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="itoffice">
+          <span class="key-tag">IT & Office</span>
+          <h3>E-Commerce</h3>
+          <span class="meta">Duration: 3 months</span>
+          <p>Setting up, marketing and running an online store or page — practical e-commerce skills for selling online.</p>
+          <a href="#" class="fee-link" data-course="E-Commerce">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <!-- Graphic Design -->
+        <div class="key-card" data-category="design">
+          <span class="key-tag">Design</span>
+          <h3>Graphic Designing</h3>
+          <span class="meta">Duration: 3 months</span>
+          <p>Photoshop and CorelDRAW fundamentals for posters, banners and print-ready design work.</p>
+          <a href="#" class="fee-link" data-course="Graphic Designing">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <!-- Civil & GIS -->
+        <div class="key-card" data-category="civil">
+          <span class="key-tag">Civil & GIS</span>
+          <h3>AutoCAD Civil</h3>
+          <span class="meta">Duration: 3 months</span>
+          <p>2D and 3D civil drafting fundamentals — essential groundwork for civil engineering and architecture roles.</p>
+          <a href="#" class="fee-link" data-course="AutoCAD Civil">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="civil">
+          <span class="key-tag">Civil & GIS</span>
+          <h3>GIS — Geographic Information Systems</h3>
+          <span class="meta">Duration: 3 months</span>
+          <p>ArcGIS, QGIS and spatial data basics — used in surveying, mapping and urban planning work.</p>
+          <a href="#" class="fee-link" data-course="GIS — Geographic Information Systems">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="civil">
+          <span class="key-tag">Civil & GIS</span>
+          <h3>Civil Drafting</h3>
+          <span class="meta">Duration: 3 months</span>
+          <p>Technical drawing and drafting skills for construction and civil engineering projects.</p>
+          <a href="#" class="fee-link" data-course="Civil Drafting">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <!-- Technical & Vocational -->
+        <div class="key-card" data-category="technical">
+          <span class="key-tag">Technical</span>
+          <h3>Electrician</h3>
+          <span class="meta">Duration: 6 months</span>
+          <p>Wiring, fittings and safe electrical practice for residential and commercial work.</p>
+          <a href="#" class="fee-link" data-course="Electrician">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="technical">
+          <span class="key-tag">Technical</span>
+          <h3>Auto Electrician</h3>
+          <span class="meta">Duration: 6 months</span>
+          <p>Vehicle electrical systems — wiring, batteries, starters and diagnostics.</p>
+          <a href="#" class="fee-link" data-course="Auto Electrician">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="technical">
+          <span class="key-tag">Technical</span>
+          <h3>Auto Mechanic</h3>
+          <span class="meta">Duration: 6 months</span>
+          <p>Engine, electrical and general vehicle maintenance and repair, start to finish.</p>
+          <a href="#" class="fee-link" data-course="Auto Mechanic">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="technical">
+          <span class="key-tag">Technical</span>
+          <h3>Refrigerator & AC (RAC)</h3>
+          <span class="meta">Duration: 6 months</span>
+          <p>Installation, maintenance and repair of refrigerators and air conditioning units — a high-demand practical skill.</p>
+          <a href="#" class="fee-link" data-course="Refrigerator & AC (RAC)">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="technical">
+          <span class="key-tag">Technical</span>
+          <h3>Welding</h3>
+          <span class="meta">Duration: 3 months</span>
+          <p>Hands-on welding technique and safety practice for construction and fabrication work.</p>
+          <a href="#" class="fee-link" data-course="Welding">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="technical">
+          <span class="key-tag">Technical</span>
+          <h3>CDM Technician</h3>
+          <span class="meta">Duration: 6 months</span>
+          <p>Construction and machinery-focused technical training for site and workshop roles.</p>
+          <a href="#" class="fee-link" data-course="CDM Technician">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <!-- Management -->
+        <div class="key-card" data-category="management">
+          <span class="key-tag">Management</span>
+          <h3>Project Management</h3>
+          <span class="meta">Duration: 3 months</span>
+          <p>Planning, execution and monitoring skills used to run real projects from start to finish.</p>
+          <a href="#" class="fee-link" data-course="Project Management">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="management">
+          <span class="key-tag">Management</span>
+          <h3>Hotel Management</h3>
+          <span class="meta">Duration: 6 months</span>
+          <p>Front office, housekeeping and food service — practical hospitality training.</p>
+          <a href="#" class="fee-link" data-course="Hotel Management">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="management">
+          <span class="key-tag">Management</span>
+          <h3>Air Ticketing</h3>
+          <span class="meta">Duration: 3 months</span>
+          <p>Airline reservation systems and travel industry basics for ticketing and booking roles.</p>
+          <a href="#" class="fee-link" data-course="Air Ticketing">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="management">
+          <span class="key-tag">Management</span>
+          <h3>Shorthand / Stenography</h3>
+          <span class="meta">Duration: 3 months</span>
+          <p>Fast, accurate note-taking using shorthand technique — useful for office, legal and media roles.</p>
+          <a href="#" class="fee-link" data-course="Shorthand / Stenography">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <!-- Creative Skills -->
+        <div class="key-card" data-category="creative">
+          <span class="key-tag">Creative</span>
+          <h3>Tailoring</h3>
+          <span class="meta">Duration: 6 months</span>
+          <p>Fabric cutting, stitching and garment construction from the basics up.</p>
+          <a href="#" class="fee-link" data-course="Tailoring">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="creative">
+          <span class="key-tag">Creative</span>
+          <h3>Tailoring & Hand Embroidery</h3>
+          <span class="meta">Duration: 6 months</span>
+          <p>Tailoring skills combined with hand embroidery techniques for finished, decorative garments.</p>
+          <a href="#" class="fee-link" data-course="Tailoring & Hand Embroidery">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="creative">
+          <span class="key-tag">Creative</span>
+          <h3>Dress Making</h3>
+          <span class="meta">Duration: 6 months</span>
+          <p>Pattern-making and dress construction for custom and ready-to-wear clothing.</p>
+          <a href="#" class="fee-link" data-course="Dress Making">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="creative">
+          <span class="key-tag">Creative</span>
+          <h3>Beautician</h3>
+          <span class="meta">Duration: 6 months</span>
+          <p>Hair styling, skin care and make-up — complete salon and parlour training.</p>
+          <a href="#" class="fee-link" data-course="Beautician">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <!-- Other Trade -->
+        <div class="key-card" data-category="other">
+          <span class="key-tag">Other Trade</span>
+          <h3>Freelancing & Online Earning</h3>
+          <span class="meta">Duration: 6 weeks</span>
+          <p>Getting started on freelance platforms — profile setup, finding work and getting paid online.</p>
+          <a href="#" class="fee-link" data-course="Freelancing & Online Earning">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="other">
+          <span class="key-tag">Other Trade</span>
+          <h3>Digital Marketing</h3>
+          <span class="meta">Duration: 6 weeks</span>
+          <p>Social media, basic ad campaigns and online promotion skills for small businesses and personal brands.</p>
+          <a href="#" class="fee-link" data-course="Digital Marketing">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <!-- Diplomas -->
+        <div class="key-card" data-category="diploma">
+          <span class="key-tag">Diploma</span>
+          <h3>Diploma in Information Technology (DIT)</h3>
+          <span class="meta">Duration: 1 Year</span>
+          <p>A one-year advanced diploma covering software use, networking basics and core IT skills.</p>
+          <a href="#" class="fee-link" data-course="Diploma in Information Technology (DIT)">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="diploma">
+          <span class="key-tag">Certificate</span>
+          <h3>Certificate in Information Technology (CIT)</h3>
+          <span class="meta">Duration: 6 months / 1 Year</span>
+          <p>A practical IT certification covering computer basics, internet use and office software.</p>
+          <a href="#" class="fee-link" data-course="Certificate in Information Technology (CIT)">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="diploma">
+          <span class="demand-tag">🔥 High Demand</span>
+          <span class="key-tag">Diploma</span>
+          <h3>Electrical Wiring — Domestic</h3>
+          <span class="meta">Duration: 3 months / 1 Year</span>
+          <p>Household wiring, fittings and safety practice — a practical, high-demand trade skill.</p>
+          <a href="#" class="fee-link" data-course="Electrical Wiring — Domestic">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="diploma">
+          <span class="key-tag">Diploma</span>
+          <h3>Electrical Supervisor</h3>
+          <span class="meta">Duration: 6 months / 1 Year</span>
+          <p>Complete electrical supervision training — wiring, panels and safety standards for supervisory roles.</p>
+          <a href="#" class="fee-link" data-course="Electrical Supervisor">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card key-card--highlight" data-category="diploma">
+          <span class="highlight-tag">🌍 International Certificate</span>
+          <h3>NEBOSH IGC</h3>
+          <span class="meta"></span>
+          <p>An internationally recognised health & safety qualification, respected by employers worldwide — including for jobs abroad.</p>
+          <a href="#" class="fee-link" data-course="NEBOSH IGC">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card key-card--highlight" data-category="diploma">
+          <span class="highlight-tag">🌍 International Certificate</span>
+          <h3>IOSH Managing Safely</h3>
+          <span class="meta"></span>
+          <p>An internationally certified course in safety management, aimed at supervisors and managers.</p>
+          <a href="#" class="fee-link" data-course="IOSH Managing Safely">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card key-card--highlight" data-category="diploma">
+          <span class="highlight-tag">🌍 International Certificate</span>
+          <h3>OSHA 30-Hour</h3>
+          <span class="meta"></span>
+          <p>A US-standard occupational safety certification required across many industries.</p>
+          <a href="#" class="fee-link" data-course="OSHA 30-Hour">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="diploma">
+          <span class="key-tag">Diploma</span>
+          <h3>Safety Supervisor (HSE)</h3>
+          <span class="meta">Duration: 6 months</span>
+          <p>Comprehensive HSE supervisor training for oil & gas, construction and industrial sites.</p>
+          <a href="#" class="fee-link" data-course="Safety Supervisor (HSE)">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="diploma">
+          <span class="key-tag">Diploma</span>
+          <h3>Quantity Surveying</h3>
+          <span class="meta">Duration: 3 months</span>
+          <p>Cost estimation and measurement skills for construction and civil projects.</p>
+          <a href="#" class="fee-link" data-course="Quantity Surveying">💬 Fee details on WhatsApp →</a>
+        </div>
+
+        <div class="key-card" data-category="diploma">
+          <span class="key-tag">Diploma</span>
+          <h3>Plumbing Trade</h3>
+          <span class="meta">Duration: 3 months / 1 Year</span>
+          <p>Pipefitting, fixtures and household plumbing repair — a practical, in-demand trade.</p>
+          <a href="#" class="fee-link" data-course="Plumbing Trade">💬 Fee details on WhatsApp →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">// about</p>
+          <h2 class="section-title">Two campuses, one standard of teaching</h2>
+          <p style="margin-top:24px;">Golden Computer & Typing Academy is based in Surrani, Bannu. Typing, office automation, Excel, graphic design and web development are all taught right here — hands-on, on real machines, in small batches.</p>
+          <p>For diplomas, certifications and a wide range of technical, safety, design and creative trades, we also teach at our City Campus in Tanchi Bazar, Bannu, where students get access to additional lab equipment and certification support.</p>
+          <div class="affiliation-box">
+            <p>🏙 <strong>City Campus:</strong> Tanchi Bazar, Bannu — diplomas and most technical/trade courses are taught there. Ask us on WhatsApp which campus your course is at.</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="eyebrow">// why us</p>
+          <ul class="checklist">
+            <li>Hands-on practice, not just theory</li>
+            <li>Small batches so instructors notice if you're stuck</li>
+            <li>Flexible morning & evening timings</li>
+            <li>Regular practice tests before your final exam</li>
+            <li>Certificate on course completion</li>
+            <li>30+ courses across IT, technical, safety, design and creative trades</li>
+            <li>Admissions and fee queries handled directly on WhatsApp</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== APPLY / ADMISSION ===================== -->
+  <section id="apply">
+    <div class="container apply-grid">
+      <div class="apply-info">
+        <p class="eyebrow">// apply</p>
+        <h2 class="section-title">Apply for admission</h2>
+        <p>Fill the form and it opens WhatsApp with your details ready to send — no retyping anything.</p>
+        <ul class="apply-points" style="margin-top:24px;">
+          <li>We reply on WhatsApp, usually the same day</li>
+          <li>Fee & schedule details shared directly with you</li>
+          <li>We'll confirm which campus your course is at</li>
+        </ul>
+      </div>
+
+      <div class="terminal form-terminal">
+        <div class="terminal-bar">
+          <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+          <span class="label">apply.sh</span>
+        </div>
+        <div class="terminal-body">
+          <form id="admissionForm">
+            <div class="field">
+              <label for="aName">&gt; full_name</label>
+              <input type="text" id="aName" name="aName" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="aPhone">&gt; phone_number</label>
+              <input type="tel" id="aPhone" name="aPhone" placeholder="03XX-XXXXXXX" required>
+            </div>
+            <div class="field">
+              <label for="aCourse">&gt; course_interest</label>
+              <select id="aCourse" name="aCourse">
+                <optgroup label="Typing">
+                  <option>English & Urdu Typing</option>
+                </optgroup>
+                <optgroup label="IT & Office">
+                  <option>Office Automation</option>
+                  <option>Advanced Excel</option>
+                  <option>Web Development Basics</option>
+                  <option>E-Commerce</option>
+                </optgroup>
+                <optgroup label="Graphic Design">
+                  <option>Graphic Designing</option>
+                </optgroup>
+                <optgroup label="Civil & GIS">
+                  <option>AutoCAD Civil</option>
+                  <option>GIS — Geographic Information Systems</option>
+                  <option>Civil Drafting</option>
+                </optgroup>
+                <optgroup label="Technical & Vocational">
+                  <option>Electrician</option>
+                  <option>Auto Electrician</option>
+                  <option>Auto Mechanic</option>
+                  <option>Refrigerator & AC (RAC)</option>
+                  <option>Welding</option>
+                  <option>CDM Technician</option>
+                </optgroup>
+                <optgroup label="Management">
+                  <option>Project Management</option>
+                  <option>Hotel Management</option>
+                  <option>Air Ticketing</option>
+                  <option>Shorthand / Stenography</option>
+                </optgroup>
+                <optgroup label="Creative Skills">
+                  <option>Tailoring</option>
+                  <option>Tailoring & Hand Embroidery</option>
+                  <option>Dress Making</option>
+                  <option>Beautician</option>
+                </optgroup>
+                <optgroup label="Other Trade">
+                  <option>Freelancing & Online Earning</option>
+                  <option>Digital Marketing</option>
+                </optgroup>
+                <optgroup label="Diplomas">
+                  <option>Diploma in Information Technology (DIT)</option>
+                  <option>Certificate in Information Technology (CIT)</option>
+                  <option>Electrical Wiring — Domestic</option>
+                  <option>Electrical Supervisor</option>
+                  <option>NEBOSH IGC</option>
+                  <option>IOSH Managing Safely</option>
+                  <option>OSHA 30-Hour</option>
+                  <option>Safety Supervisor (HSE)</option>
+                  <option>Quantity Surveying</option>
+                  <option>Plumbing Trade</option>
+                </optgroup>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="aNote">&gt; note <span class="p">(optional)</span></label>
+              <textarea id="aNote" name="aNote" placeholder="Anything else we should know?"></textarea>
+            </div>
+            <button type="submit" class="keycap keycap--wa keycap--block">Apply via WhatsApp ↵</button>
+          </form>
+          <p class="apply-fallback">Prefer to type it yourself? <a href="https://wa.me/923306303049" target="_blank" rel="noopener">Open WhatsApp chat directly →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT (WhatsApp + Email only) ===================== -->
+  <section id="contact">
+    <div class="container contact-block">
+      <div class="section-head" style="margin-inline:auto; text-align:center;">
+        <p class="eyebrow">// contact</p>
+        <h2 class="section-title" style="margin-inline:auto;">Contact Us</h2>
+      </div>
+      <div class="contact-buttons">
+        <a href="https://wa.me/923306303049" target="_blank" rel="noopener" class="keycap keycap--wa">💬 WhatsApp: 0330-6303049</a>
+        <a href="mailto:zohaibkhanppk@gmail.com" class="keycap">✉ zohaibkhanppk@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a href="#top" class="logo">GOLDEN<span style="color:var(--amber);">_</span></a>
+        <p class="footer-tag">Computer & Typing Academy</p>
+        <p class="footer-addr">Torka Bazar, Surrani, Bannu (Near Allama Iqbal School)</p>
+      </div>
+      <div class="footer-links">
+        <a href="#courses">Courses</a>
+        <a href="#about">About</a>
+        <a href="#apply">Apply</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <p class="footer-affil">🏙 Diplomas, certifications and most technical/trade courses are taught at our City Campus, Tanchi Bazar, Bannu.</p>
+    <p class="footer-bottom">© 2026 Golden Computer & Typing Academy. All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="fab-wa" href="https://wa.me/923306303049" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span class="fab-ring"></span>
+  <svg viewBox="0 0 32 32" fill="#07210f"><path d="M16.04 3C9.07 3 3.4 8.65 3.4 15.61c0 2.62.78 5.05 2.13 7.08L4 29l6.5-1.47c1.94 1.06 4.16 1.66 6.54 1.66h.01c6.97 0 12.64-5.65 12.64-12.61C29.69 9.6 23.01 3 16.04 3zm7.42 18.04c-.31.88-1.8 1.68-2.49 1.78-.64.1-1.46.14-2.36-.15-.54-.17-1.23-.4-2.12-.78-3.73-1.61-6.16-5.38-6.35-5.63-.19-.25-1.51-2-1.51-3.82 0-1.82.94-2.71 1.27-3.08.33-.37.73-.46.97-.46.24 0 .49 0 .7.01.22.01.52-.08.81.62.31.74 1.05 2.56 1.14 2.75.1.19.16.41.03.64-.13.23-.2.37-.39.57-.19.2-.4.45-.57.6-.19.18-.39.37-.17.74.22.37.98 1.62 2.11 2.62 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.83-.05.23-.21.97-1.07 1.23-1.44.26-.37.51-.31.86-.18.35.13 2.2 1.04 2.58 1.23.38.19.63.28.72.44.09.16.09.91-.22 1.79z"/></svg>
+</a>
+
+<script>
+  // Hero typing effect
+  (function(){
+    const el = document.getElementById('typed-text');
+    const text = "Typing speed. Computer skills. Real careers.";
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduceMotion){
+      el.textContent = text;
+    } else {
+      let i = 0;
+      function tick(){
+        if(i <= text.length){
+          el.textContent = text.slice(0, i);
+          i++;
+          setTimeout(tick, 38);
+        }
+      }
+      tick();
+    }
+  })();
+
+  // Mobile nav toggle
+  (function(){
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', function(){
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ links.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); });
+    });
+  })();
+
+  // Course filter tabs
+  (function(){
+    const tabs = document.querySelectorAll('.filter-tab');
+    const cards = document.querySelectorAll('#courseGrid .key-card');
+    tabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        tabs.forEach(function(t){ t.classList.remove('active'); });
+        tab.classList.add('active');
+        const f = tab.dataset.filter;
+        cards.forEach(function(c){
+          c.style.display = (f === 'all' || c.dataset.category === f) ? '' : 'none';
+        });
+      });
+    });
+  })();
+
+  // DIT promo CTA -> WhatsApp
+  (function(){
+    const waNumber = '923306303049';
+    const el = document.querySelector('.dit-promo-cta');
+    if(el){
+      const msg = 'Assalam o Alaikum, I want to claim the DIT 30% discount offer (Rs. 13,000 total).';
+      el.href = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg);
+      el.target = '_blank';
+      el.rel = 'noopener';
+    }
+  })();
+
+  // Per-course "fee details" WhatsApp links
+  (function(){
+    const waNumber = '923306303049';
+    document.querySelectorAll('.fee-link').forEach(function(el){
+      const course = el.dataset.course;
+      const msg = 'Assalam o Alaikum, I want fee details for: ' + course;
+      el.href = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg);
+      el.target = '_blank';
+      el.rel = 'noopener';
+    });
+  })();
+
+  // Admission form -> opens WhatsApp with prefilled details
+  (function(){
+    const waNumber = '923306303049';
+    const form = document.getElementById('admissionForm');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('aName').value.trim();
+      const phone = document.getElementById('aPhone').value.trim();
+      const course = document.getElementById('aCourse').value;
+      const note = document.getElementById('aNote').value.trim();
+      let msg = 'Assalam o Alaikum, I want to apply for admission.\n';
+      msg += 'Name: ' + name + '\n';
+      msg += 'Phone: ' + phone + '\n';
+      msg += 'Course: ' + course;
+      if(note){ msg += '\nNote: ' + note; }
+      const url = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank');
+    });
+  })();
+</script>
+
+</body>
+</html>
